@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/fragmentCall"
+        android:icon="@drawable/ic_call"
+        android:title="@string/bottom_call"
+        />
+    <item
+        android:id="@+id/fragmentSettings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/bottom_settings" />
+    <item
+        android:id="@+id/fragmentContacts"
+        android:icon="@drawable/ic_contacts"
+        android:title="@string/bottom_contacts" />
+    <item
+        android:id="@+id/logout"
+        android:icon="@drawable/ic_logout"
+        android:title="@string/logout" />
+</menu>

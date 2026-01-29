@@ -1,0 +1,92 @@
+package com.example.escapecall.presentation.modules.contacts
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.escapecall.R
+import com.example.escapecall.data.repository.CallersRepository
+import com.example.escapecall.databinding.FragmentContactsBinding
+import com.example.escapecall.domain.model.CallersEntity
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
+/**
+ * Fragment for displaying and managing the list of contacts.
+ */
+@AndroidEntryPoint
+class ContactsFragment : Fragment() {
+
+    /**
+     * Binding object for the fragment's layout.
+     */
+    private lateinit var binding: FragmentContactsBinding
+
+    /**
+     * ViewModel for managing contact data.
+     */
+    private val viewModel: ContactsViewModel by viewModels()
+
+    /**
+     * List of contacts.
+     */
+    private lateinit var contactsList: MutableList<CallersEntity>
+
+    /**
+     * Adapter for the contacts RecyclerView.
+     */
+    private lateinit var contactsAdapter: ContactsViewAdapter
+
+    /**
+     * Repository for accessing caller data.
+     */
+    @Inject
+    lateinit var callersRepository: CallersRepository
+
+    /**
+     * Creates and returns the view hierarchy associated with the fragment.
+     *
+     * @param inflater The LayoutInflater object that can be used to inflate any views in the fragment.
+     * @param container If non-null, this is the parent view that the fragment's UI should be attached to.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     * @return The view for the fragment's UI, or null.
+     */
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentContactsBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    /**
+     * Called immediately after onCreateView has returned, but before any saved state has been restored in to the view.
+     *
+     * @param view The view returned by onCreateView.
+     * @param savedInstanceState If non-null, this fragment is being re-constructed from a previous saved state as given here.
+     */
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        contactsList = viewModel.getCallersData()
+        contactsAdapter = ContactsViewAdapter(contactsList, viewModel)
+
+        with(binding) {
+            rvContacts.layoutManager = LinearLayoutManager(context)
+            rvContacts.adapter = contactsAdapter
+
+            viewModel.contactsList.observe(viewLifecycleOwner) { callers ->
+                contactsAdapter.updateList(callers)
+            }
+
+            fab.setOnClickListener {
+                findNavController().navigate(R.id.action_fragmentContacts_to_addContactFragment)
+            }
+        }
+    }
+
+}
